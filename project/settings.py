@@ -41,9 +41,9 @@ def env_int(name: str, default: int) -> int:
         return default
 
 
-DEBUG = env_bool("DEBUG", True)
+DEBUG = False
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
 if not SECRET_KEY:
     if DEBUG:
         SECRET_KEY = "dev-only-insecure-secret-key-change-me"
